@@ -55,6 +55,11 @@ class RobotsMeta
     {
         $metaTagLine = $this->findRobotsMetaTagLine($html);
 
+        // `none` equals `noindex, nofollow`, but `max-image-preview:none` is another rule
+        if ($metaTagLine && preg_match('/[="\',]\s*none\s*["\',]/i', $metaTagLine)) {
+            return ['noindex' => true, 'nofollow' => true];
+        }
+
         return [
             'noindex' => $metaTagLine
                 ? strpos(strtolower($metaTagLine), 'noindex') !== false
